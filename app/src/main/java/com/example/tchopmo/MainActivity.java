@@ -11,6 +11,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.tchopmo.Adaptor.CategoryAdaptor;
 import com.example.tchopmo.Domain.CategoryDomain;
 
 import java.util.ArrayList;
@@ -45,5 +46,8 @@ public class MainActivity extends AppCompatActivity {
         category.add(new CategoryDomain("Hotdog", "cat_3"));
         category.add(new CategoryDomain("Drink", "cat_4"));
         category.add(new CategoryDomain("Donut", "cat_5"));
+
+        adapter=new CategoryAdaptor(category);
+        recyclerViewCategoryList.setAdapter(adapter);
     }
 }
