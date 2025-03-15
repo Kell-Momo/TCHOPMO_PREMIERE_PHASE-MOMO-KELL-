@@ -12,14 +12,16 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.tchopmo.Adaptor.CategoryAdaptor;
+import com.example.tchopmo.Adaptor.PopularAdaptor;
 import com.example.tchopmo.Domain.CategoryDomain;
+import com.example.tchopmo.Domain.FoodDomain;
 
 import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
 
-    private RecyclerView.Adapter adapter;
-    private  RecyclerView recyclerViewCategoryList;
+    private RecyclerView.Adapter adapter, adapter2;
+    private  RecyclerView recyclerViewCategoryList,recyclerViewPopularList;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +35,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         recyclerViewCategory();
+        recyclerViewPopular();
     }
 
     private void recyclerViewCategory(){
@@ -49,5 +52,22 @@ public class MainActivity extends AppCompatActivity {
 
         adapter=new CategoryAdaptor(category);
         recyclerViewCategoryList.setAdapter(adapter);
+
+    }
+
+    private void recyclerViewPopular(){
+        LinearLayoutManager linearLayoutManager=new LinearLayoutManager(this,LinearLayoutManager.HORIZONTAL,false);
+        recyclerViewPopularList= findViewById(R.id.recyclerView2);
+        recyclerViewPopularList.setLayoutManager(linearLayoutManager);
+
+        ArrayList<FoodDomain> foodList=new ArrayList<>();
+        foodList.add(new FoodDomain("Peperoni pizza","pizza1","slices pepperoni, mozzerella cheese,fresh orangano, ground black pepper, pizza sauce", 9.76));
+        foodList.add(new FoodDomain("Cheese Burger","burger","beef, Gouda cheese, Special Sauce, Lettuce, tomato",8.79));
+        foodList.add(new FoodDomain("Vegetable pizza","pizza2","olive oil, Vegetable oil, pitted kalamata, cherry tomatoes, fresh oregano, basil",8.59));
+
+
+        adapter2=new PopularAdaptor((foodList));
+        recyclerViewPopularList.setAdapter(adapter2);
+
     }
 }
