@@ -19,10 +19,10 @@ import com.squareup.picasso.Picasso;
 import java.util.ArrayList;
 
 public class PopularAdaptor extends RecyclerView.Adapter<PopularAdaptor.ViewHolder> {
-    ArrayList<FoodDomain>categoryFood;
+    ArrayList<FoodDomain> popularFood;
 
-    public PopularAdaptor(ArrayList<FoodDomain> categoryDomains){
-        this.categoryFood = categoryDomains;
+    public PopularAdaptor(ArrayList<FoodDomain> popularFood){
+        this.popularFood = popularFood;
     }
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -32,10 +32,10 @@ public class PopularAdaptor extends RecyclerView.Adapter<PopularAdaptor.ViewHold
 
     @Override
     public void onBindViewHolder(@NonNull PopularAdaptor.ViewHolder holder, int position) {
-        holder.title.setText(categoryFood.get(position).getTitle());
-        holder.fee.setText(String.valueOf(categoryFood.get(position).getFee()));
+        holder.title.setText(popularFood.get(position).getTitle());
+        holder.fee.setText(String.valueOf(popularFood.get(position).getFee()));
       
-        int drawableResourceId=holder.itemView.getContext().getResources().getIdentifier(categoryFood.get(position).getPic(),"drawable",holder.itemView.getContext().getPackageName());
+        int drawableResourceId=holder.itemView.getContext().getResources().getIdentifier(popularFood.get(position).getPic(),"drawable",holder.itemView.getContext().getPackageName());
 
         Picasso.get()
                 .load(drawableResourceId)
@@ -44,7 +44,7 @@ public class PopularAdaptor extends RecyclerView.Adapter<PopularAdaptor.ViewHold
 
     @Override
     public int getItemCount() {
-        return categoryFood.size();
+        return popularFood.size();
     }
 
     public class ViewHolder extends RecyclerView.ViewHolder{
@@ -57,6 +57,7 @@ public class PopularAdaptor extends RecyclerView.Adapter<PopularAdaptor.ViewHold
             title=itemView.findViewById(R.id.title);
             pic=itemView.findViewById(R.id.pic);
             addBtn=itemView.findViewById(R.id.addBtn);
+            fee = itemView.findViewById(R.id.fee);
 
         }
 

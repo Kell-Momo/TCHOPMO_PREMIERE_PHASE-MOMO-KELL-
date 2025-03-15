@@ -61,9 +61,9 @@ public class MainActivity extends AppCompatActivity {
         recyclerViewPopularList.setLayoutManager(linearLayoutManager);
 
         ArrayList<FoodDomain> foodList=new ArrayList<>();
-        foodList.add(new FoodDomain("Peperoni pizza","pizza1","slices pepperoni, mozzerella cheese,fresh orangano, ground black pepper, pizza sauce", 9.76));
-        foodList.add(new FoodDomain("Cheese Burger","burger","beef, Gouda cheese, Special Sauce, Lettuce, tomato",8.79));
-        foodList.add(new FoodDomain("Vegetable pizza","pizza2","olive oil, Vegetable oil, pitted kalamata, cherry tomatoes, fresh oregano, basil",8.59));
+        foodList.add(new FoodDomain("Peperoni pizza","pop_1","slices pepperoni, mozzerella cheese,fresh orangano, ground black pepper, pizza sauce", 9.76));
+        foodList.add(new FoodDomain("Cheese Burger","pop_2","beef, Gouda cheese, Special Sauce, Lettuce, tomato",8.79));
+        foodList.add(new FoodDomain("Vegetable pizza","pop_3","olive oil, Vegetable oil, pitted kalamata, cherry tomatoes, fresh oregano, basil",8.59));
 
 
         adapter2=new PopularAdaptor((foodList));

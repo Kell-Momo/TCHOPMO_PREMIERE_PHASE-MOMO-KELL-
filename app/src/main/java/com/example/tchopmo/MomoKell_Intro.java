@@ -3,6 +3,7 @@ package com.example.tchopmo;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -30,7 +31,9 @@ public class MomoKell_Intro extends AppCompatActivity {
         startBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                Toast.makeText(MomoKell_Intro.this, "Bouton cliqué!", Toast.LENGTH_SHORT).show();
                 startActivity(new Intent(MomoKell_Intro.this,MainActivity.class));
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
             }
         });
     }
